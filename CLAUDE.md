@@ -96,7 +96,7 @@ PUBLIC_BASE_URL=http://127.0.0.1:3302 npm run dev` after `npm run build` there, 
   (`npm run clients:add -- hostile-takeover-dev --name "Hostile Takeover (dev)" --redirect
 http://localhost:8787/auth/gate/callback --post-logout http://localhost:5178/`), then run `npm run dev:all` here
   with `GATE_ISSUER=http://127.0.0.1:3302 GATE_CLIENT_ID=hostile-takeover-dev GATE_CLIENT_SECRET=<secret>` inline
-  (never in `.env`). Writing to GATE's dev DB this way needs Boss's OK per session; GATE prod clients are Boss's step.
+  (never in `.env`). Writing to GATE's dev DB this way is fine when a task needs it; GATE prod clients are set up by Claude too (log it).
 - **Testing from another device (LAN):** `npm run dev:lan` runs `dev:all` with `VITE_HOST=lan`,
   `API_HOST=0.0.0.0`, `API_URL=http://<lan-ip>:8787` and `EXTRA_GAME_ORIGINS=http://<lan-ip>:5178` set inline
   (never in `.env`); it detects the IP, or use `LAN_HOST=<ip>`. Open the printed URL on the other device. Sign in
@@ -125,8 +125,8 @@ http://localhost:8787/auth/gate/callback --post-logout http://localhost:5178/`),
 
 ### Deploy / release
 
-- Follow `~/.claude/docs/release-procedure.md`. **Boss runs every deploy and rollback**; Claude pastes the exact
-  command and the rollback command. Prod is the commit in `.last-deploy-hash`.
+- Follow `~/.claude/docs/release-procedure.md`. **Claude runs deploys** once Boss says a release ships (`gll ship ht <sha>`, auto-rollback on a
+  failed check; restructure 2026-11-21). Prod is the commit in `.last-deploy-hash`.
 - **Prebuild and one-command ship (2026-11-17):** `./ht-deploy.sh build-only <sha>` builds the game + API images for a commit on `origin/main` from a throwaway worktree (nothing started or stopped; also tags `<image>:<first 12 of sha>`); `gll-prebuild` runs it. `./ht-deploy.sh ship <sha>` (what `gll ship ht <sha>` runs) fast-forwards this checkout to that sha, reuses the prebuilt images (builds if missing), then the normal deploy steps. `./ht-deploy.sh <hash>` (rollback, and the rotation's call) is unchanged. Test: `bash tests/deploy/ht-deploy-ship.test.sh` (stubbed docker, light).
 - `ht-deploy.sh` and `docker-compose.prod.yml` are used from this working tree by the daily rotation: keep them
   compatible with what is live, never half-edited.
