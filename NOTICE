@@ -37,6 +37,23 @@ What belongs to Gamble Limited Ltd.
   the game's art, and is NOT licensed under CC BY-SA or the AGPL, even
   though it sits in resources/. Forks must remove it.
 
+Names and additional terms (AGPLv3 section 7)
+---------------------------------------------
+
+These terms apply only to the parts written by Gamble Limited Ltd. (listed
+above), and they do not limit any right that the AGPL v3 or CC BY-SA 4.0
+gives. OpenFront's own terms are in LICENSING.md.
+
+- Section 7(b): a modified version that is conveyed, or run for users over a
+  network, must keep the notice "Portions Copyright (c) 2026 Gamble Limited
+  Ltd." and the source link below.
+- Section 7(e): no right is granted to use the names "Hostile Takeover" or
+  "Gamble Limited Ltd." as trade names or trademarks. The wordmark and icon
+  files are licensed as artwork under CC BY-SA 4.0, but not as a brand: a
+  modified version run for other people must use its own name and logo and
+  must not suggest that Gamble Limited Ltd. made or approves it.
+- Brand and Trademark Policy: https://hall.taps-holdings.org/legal/brand
+
 Where the source is
 -------------------
 
