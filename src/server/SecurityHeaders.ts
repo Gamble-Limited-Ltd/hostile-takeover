@@ -1,5 +1,9 @@
 import { GameEnv } from "@openfront/shared/configuration/Env";
-import { ownHosts } from "@openfront/shared/Wayfinder";
+import {
+  dailyHosts,
+  ownHosts,
+  personalHosts,
+} from "@openfront/shared/Wayfinder";
 import { createHash } from "crypto";
 import type { RequestHandler, Response } from "express";
 import { ServerEnv } from "./ServerEnv";
@@ -19,7 +23,7 @@ export interface CspOptions {
   apiOrigin: string;
   /** The game's own host[:port], where the page, /w<N>/ sockets and /api live. */
   gameHost: string;
-  /** More game hosts and API origins (Wayfinder keeps the previous generation live). */
+  /** More game hosts and API origins (Wayfinder). */
   extraGameHosts?: readonly string[];
   extraApiOrigins?: readonly string[];
   /** Allow plain http/ws to the game host (local dev only; production is TLS). */
@@ -78,15 +82,16 @@ export function inlineScriptHashes(html: string): string[] {
 
 function cspOptions(): CspOptions {
   // Wayfinder: hosts come from the runtime file, read on every call (it is
-  // cached for 1 s inside ownHosts), so a rotation needs no restart.
-  const [gameHost, ...extraGameHosts] = ownHosts("ht");
+  // cached for 1 s inside ownHosts).
+  const personalApi = personalHosts("htapi").map((h) => `https://${h}`);
+  const [gameHost, ...dailyGame] = dailyHosts("ht");
   if (gameHost !== undefined) {
-    const [api, ...extraApi] = ownHosts("htapi").map((h) => `https://${h}`);
+    const [api, ...dailyApi] = dailyHosts("htapi").map((h) => `https://${h}`);
     return {
       apiOrigin: api,
-      extraApiOrigins: extraApi,
+      extraApiOrigins: [...dailyApi, ...personalApi],
       gameHost,
-      extraGameHosts,
+      extraGameHosts: [...dailyGame, ...personalHosts("ht")],
       allowInsecure: ServerEnv.env() === GameEnv.Dev,
     };
   }
@@ -95,6 +100,8 @@ function cspOptions(): CspOptions {
   return {
     apiOrigin: ServerEnv.jwtIssuer(),
     gameHost: legacyGameHost,
+    extraApiOrigins: personalApi,
+    extraGameHosts: personalHosts("ht"),
     allowInsecure: ServerEnv.env() === GameEnv.Dev,
   };
 }

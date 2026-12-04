@@ -6,7 +6,7 @@ import {
 } from "@openfront/shared/ClusterConfig";
 import { GameEnv, parseGameEnv } from "@openfront/shared/configuration/Env";
 import { generateGameID } from "@openfront/shared/SharedUtil";
-import { ownHosts } from "@openfront/shared/Wayfinder";
+import { dailyHosts } from "@openfront/shared/Wayfinder";
 import { JWK } from "jose";
 import { z } from "zod";
 
@@ -244,7 +244,7 @@ export class ServerEnv {
   // shape and stays for env files written by hand.
   static publicHost(): string | undefined {
     // Wayfinder (host table file) wins over env; absent file = legacy env.
-    const wf = ownHosts("ht")[0];
+    const wf = dailyHosts("ht")[0];
     if (wf) return wf;
     const explicit = process.env.GAME_HOST;
     if (explicit && explicit.length > 0) return explicit;

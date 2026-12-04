@@ -24,7 +24,7 @@ const JoinVerifyBodySchema = z.object({
  * schema it parses. Anything not mounted here (matchmaking, clans,
  * XP, public profiles, lobby queue) falls through to the 404 below.
  */
-/** The only news notice in Wayfinder mode (tomorrow's address is never announced). */
+/** The only news notice in Wayfinder mode. */
 const HALL_NOTICE = "Always play through HALL";
 
 export function mountGameRoutes(
@@ -85,7 +85,7 @@ export function mountGameRoutes(
   // means the homepage load is not a 404 in the network log (Slice 3.5b).
   app.get("/news.json", (_req, res) => {
     res.setHeader("Cache-Control", "public, max-age=60");
-    // Wayfinder: the address changes all day, so never announce one.
+    // Wayfinder: no address is announced.
     const notice = wayfinderOn() ? HALL_NOTICE : env.newsNotice;
     if (!notice) return void res.json(newsItems);
     const id =

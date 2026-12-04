@@ -1,4 +1,4 @@
-// Hostile Takeover: the host table written by Wayfinder (the rotation daemon).
+// Hostile Takeover: host table written by Wayfinder.
 // Server-only: it reads a file, so never import it from client code.
 //
 // Dual mode: when the runtime file does not exist every function answers "not
@@ -217,15 +217,24 @@ export function wayfinderHosts(): WayfinderHosts | null {
   };
 }
 
-/** Full names for `key`, current first; empty in legacy mode. */
-export function ownHosts(key: WayfinderKey): string[] {
-  const r = routesV2();
-  if (r) return r.accepted[key].map((l) => `${l}.${r.domain}`);
+/** Daily host table names for `key`, current first; empty without a host table. */
+export function dailyHosts(key: WayfinderKey): string[] {
   const w = wayfinderHosts();
   if (!w) return [];
   const names = [w.current[key]];
   if (w.previous) names.push(w.previous[key]);
   return names.map((l) => `${l}.${w.domain}`);
+}
+
+/** Personal route names for `key` (routes file); empty when it is off. */
+export function personalHosts(key: WayfinderKey): string[] {
+  const r = routesV2();
+  return r ? r.accepted[key].map((l) => `${l}.${r.domain}`) : [];
+}
+
+/** Every Wayfinder name for `key`: daily first, then personal. Empty in legacy mode. */
+export function ownHosts(key: WayfinderKey): string[] {
+  return [...new Set([...dailyHosts(key), ...personalHosts(key)])];
 }
 
 function bareHost(host: string | undefined): string {
@@ -259,9 +268,10 @@ export function pairFor(
         (s) => r.players[s].ht === label || r.players[s].htapi === label,
       );
     const row = sub ? r.players[sub] : undefined;
-    return row?.ht && row.htapi
-      ? { ht: `${row.ht}.${r.domain}`, htapi: `${row.htapi}.${r.domain}` }
-      : null;
+    if (row?.ht && row.htapi) {
+      return { ht: `${row.ht}.${r.domain}`, htapi: `${row.htapi}.${r.domain}` };
+    }
+    // Not a personal host: answer as with the routes file off.
   }
   const w = wayfinderHosts();
   if (!w) return null;
