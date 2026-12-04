@@ -11,7 +11,7 @@ export const DESKTOP_APP_ORIGIN = "app://openfront";
 
 function isAllowedOrigin(origin: string): boolean {
   if (origin === DESKTOP_APP_ORIGIN) return true;
-  // Wayfinder: this game's current and previous hosts (empty in legacy mode).
+  // Wayfinder: this game's own hosts (empty in legacy mode).
   if (ownHosts("ht").some((h) => origin === `https://${h}`)) return true;
   const siteHost = ServerEnv.siteHost();
   if (siteHost !== undefined && origin === `https://${siteHost}`) return true;

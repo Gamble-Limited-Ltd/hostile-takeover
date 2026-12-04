@@ -6,9 +6,8 @@ import {
 import type express from "express";
 
 /**
- * Wayfinder v2 owner check: a personal route belongs to one player. When the
- * signed-in sub differs from the edge's player header, tell Wayfinder so it
- * retires the route. Fire and forget: the sign-in is never blocked or delayed.
+ * Owner check: when the signed-in sub differs from the edge's player header,
+ * tell Wayfinder. Fire and forget: the sign-in is never blocked or delayed.
  */
 export function reportLeak(
   req: Pick<express.Request, "headers" | "socket">,
