@@ -131,7 +131,7 @@ http://localhost:8787/auth/gate/callback --post-logout http://localhost:5178/`),
 - `ht-deploy.sh` and `docker-compose.prod.yml` are used from this working tree by the daily rotation: keep them
   compatible with what is live, never half-edited.
 
-### The Lighthouse plug (on since 2026-12-06)
+### The Lighthouse plug (on since 2026-12-06 10:08 PM Central, deployed `782f162`, was `e7b321b`)
 
 `ht-api` runs the admin-panel plug on its own listener (3315, alias `ht-plug` on the external network `gll_lighthouse`, never published); `docker-compose.prod.yml` sets `LIGHTHOUSE_PLUG=on`. Kill switch: `LIGHTHOUSE_PLUG: "off"` and redeploy. Details and migration 011: `docs/lighthouse-plug.md`.
 
@@ -315,4 +315,4 @@ Code-review-graph: use its MCP tools before Grep/Read (global rule); the graph a
 
 <!-- /code-review-graph MCP tools -->
 
-Last verified: 2026-12-06
+Last verified: 2026-12-06 (Lighthouse plug live)

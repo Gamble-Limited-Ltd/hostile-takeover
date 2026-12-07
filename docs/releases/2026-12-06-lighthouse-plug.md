@@ -11,3 +11,6 @@ Kill switch: set LIGHTHOUSE_PLUG to "off" in docker-compose.prod.yml and redeplo
 Migration: 011 is applied by ht-deploy.sh (migrate.ts one-off container) before the API starts; additive, nullable, no rollback needed.
 Rollback: ./ht-deploy.sh <sha now in .last-deploy-hash> (the extra columns stay, unused).
 ```
+
+## Result
+- **Date:** 2026-12-06 10:08 PM Central / **Project:** HT / **Action:** deploy `782f162` (was `e7b321b`), GitHub CI green first / **Result:** smoke OK, rotation preflight OK, plug read checks pass, migration 011 applied / **Reason:** Boss go for the Lighthouse launch night / **Follow-up:** none. No tag or GitHub Release: HT version tags follow the upstream v-scheme.
