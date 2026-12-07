@@ -14,7 +14,7 @@ The public API and the game's nginx answer 404 for `/lighthouse/*` (`nginx.conf`
 
 ## Compose change for 1.0 day (not applied yet)
 
-Do not add the `gll_lighthouse` network earlier: it does not exist yet and rotation uses the working-tree compose file. On the day, in `docker-compose.prod.yml` for the `ht-api` service: add the network `gll_lighthouse` (external) to its `networks`, and add to its environment `LIGHTHOUSE_PLUG=on`, `LIGHTHOUSE_JWKS_URL=http://<lighthouse-service>:3900/.well-known/jwks.json` (confirm the path against the Lighthouse deploy). No `ports:` entry. The Lighthouse then calls `http://ht-api:3315/lighthouse/v1/...`.
+Do not add the `gll_lighthouse` network earlier: it does not exist yet and rotation uses the working-tree compose file. On the day, in `docker-compose.prod.yml` for the `ht-api` service: add the network `gll_lighthouse` (external) to its `networks`, and add to its environment `LIGHTHOUSE_PLUG=on`, `LIGHTHOUSE_JWKS_URL=http://lighthouse:3910/.well-known/jwks.json`. No `ports:` entry. The Lighthouse then calls `http://ht-api:3315/lighthouse/v1/...`.
 
 Migration `011_lighthouse_plug.sql` (additive, nullable columns `banned_at`, `chat_muted_at`, `chat_mute_reason`) runs with the usual migrate-on-boot; it is harmless with the plug off.
 
