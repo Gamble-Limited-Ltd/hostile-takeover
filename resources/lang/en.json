@@ -224,7 +224,7 @@
     }
   },
   "ban_notice": {
-    "appeal": "If you believe this is a mistake, contact us on Discord.",
+    "appeal": "Appeal",
     "category": {
       "cheating": "Cheating or unauthorised software",
       "child_safety": "Child-safety violation",
@@ -239,10 +239,10 @@
       "rank_manipulation": "Rank or rating manipulation",
       "teaming": "Teaming or collusion"
     },
-    "permanent": "This ban is permanent.",
-    "reason": "Reason: {reason}",
-    "title": "Your account is banned",
-    "until": "Banned until {date}."
+    "lighthouse": "Your account is restricted by The Lighthouse, GLL Safety. Reason: {reason}. Until: {until}.",
+    "not_given": "Not given",
+    "permanent": "Permanent",
+    "title": "Your account is banned"
   },
   "build_menu": {
     "desc": {

@@ -1,6 +1,7 @@
 import type { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { html, LitElement } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
+import { fetchAuthConfig } from "../GateAuthApi";
 import { translateText } from "../Utils";
 import "./baseComponents/Modal";
 import type { OModal } from "./baseComponents/Modal";
@@ -22,6 +23,7 @@ type Ban = NonNullable<NonNullable<UserMeResponse["ban"]>>;
 @customElement("banned-modal")
 export class BannedModal extends LitElement {
   @state() private ban: Ban | null = null;
+  @state() private appealUrl = "";
   @query("o-modal") private modalEl?: OModal;
   private opened = false;
 
@@ -57,6 +59,10 @@ export class BannedModal extends LitElement {
     if (this.ban && !this.opened && typeof this.modalEl?.open === "function") {
       this.opened = true;
       this.modalEl.open();
+      // GLL ID's address rotates daily, so ask the API rather than hard-coding it.
+      void fetchAuthConfig().then((c) => {
+        this.appealUrl = c.gateUrl ? `${c.gateUrl}/appeal` : "";
+      });
     }
   }
 
@@ -77,21 +83,29 @@ export class BannedModal extends LitElement {
           <p style="font-weight: 600; font-size: 1.05rem; margin: 0 0 0.5rem;">
             ${this.categoryLabel(ban.category)}
           </p>
-          ${ban.reason
-            ? html`<p style="margin: 0 0 0.5rem;">
-                ${translateText("ban_notice.reason", { reason: ban.reason })}
-              </p>`
-            : null}
           <p style="margin: 0 0 0.75rem;">
-            ${ban.expiresAt
-              ? translateText("ban_notice.until", {
-                  date: new Date(ban.expiresAt).toLocaleString(),
-                })
-              : translateText("ban_notice.permanent")}
+            ${translateText("ban_notice.lighthouse", {
+              reason:
+                ban.reason !== null && ban.reason.trim() !== ""
+                  ? ban.reason.trim()
+                  : translateText("ban_notice.not_given"),
+              until: ban.expiresAt
+                ? `${new Date(ban.expiresAt).toLocaleString("en-US", {
+                    timeZone: "America/Chicago",
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })} Central`
+                : translateText("ban_notice.permanent"),
+            })}
           </p>
-          <p style="margin: 0; opacity: 0.8;">
-            ${translateText("ban_notice.appeal")}
-          </p>
+          ${this.appealUrl
+            ? html`<a href=${this.appealUrl}
+                >${translateText("ban_notice.appeal")}</a
+              >`
+            : null}
         </div>
       </o-modal>
     `;

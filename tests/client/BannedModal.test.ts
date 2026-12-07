@@ -17,6 +17,10 @@ vi.mock("../../src/client/Utils", () => ({
   },
 }));
 
+vi.mock("../../src/client/GateAuthApi", () => ({
+  fetchAuthConfig: async () => ({ gateUrl: "https://id-9.example.org" }),
+}));
+
 import { BannedModal } from "../../src/client/components/BannedModal";
 
 function fireUserMe(detail: unknown) {
@@ -74,11 +78,16 @@ describe("banned-modal", () => {
     );
     expect(t).toContain("ban_notice.category.cheating");
     expect(t).toContain("reason=aimbot in ranked");
-    expect(t).toContain("ban_notice.until");
+    expect(t).toContain("until=Jul 31, 2026, 7:00 PM Central");
     expect(t).not.toContain("ban_notice.permanent");
+    await vi.waitFor(() =>
+      expect(el.querySelector("a")?.getAttribute("href")).toBe(
+        "https://id-9.example.org/appeal",
+      ),
+    );
   });
 
-  it("shows 'permanent' and no reason line for a permanent ban with no reason", async () => {
+  it("says Permanent and Not given when there is no end or reason", async () => {
     fireUserMe({
       ban: { category: "other", reason: null, expiresAt: null },
       user: {},
@@ -86,8 +95,8 @@ describe("banned-modal", () => {
     });
     const t = await text();
     expect(t).toContain("ban_notice.category.other");
-    expect(t).toContain("ban_notice.permanent");
-    expect(t).not.toContain("ban_notice.reason");
+    expect(t).toContain("reason=[ban_notice.not_given]");
+    expect(t).toContain("until=[ban_notice.permanent]");
   });
 
   it("clears the notice when a later @me arrives with no ban (unbanned in-session)", async () => {
