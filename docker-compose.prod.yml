@@ -58,6 +58,9 @@ services:
       # The tunnel reaches us from the Docker bridge gateway, so trust X-Forwarded-For from
       # private ranges too; otherwise every player would share one rate-limit bucket.
       HT_TRUST_PROXY: loopback, uniquelocal
+      # The Lighthouse plug: own listener on 3315, reachable only as ht-plug on gll_lighthouse (docs/lighthouse-plug.md).
+      LIGHTHOUSE_PLUG: "on"
+      LIGHTHOUSE_JWKS_URL: "http://lighthouse:3910/.well-known/jwks.json"
     volumes:
       - ${HT_KEYS_DIR:-${HOME}/.config/hostile-takeover/keys}:/run/keys:ro
       # Wayfinder v2 runtime DIRECTORY (the tick replaces routes.v2.json by rename: never mount the single file). Default: an empty repo
@@ -68,8 +71,10 @@ services:
       - ${WAYFINDER_EDGE_SECRET_HOST_FILE:-./wayfinder-runtime-empty/no-secret}:/run/secrets/wf-edge-secret:ro
     # default keeps ht-db reachable; gll_gate is the private network to GATE (GATE_DIRECT_URL).
     networks:
-      - default
-      - gll_gate
+      default: {}
+      gll_gate: {}
+      gll_lighthouse:
+        aliases: [ht-plug]
     ports:
       - "127.0.0.1:8287:8787"
     healthcheck:
@@ -127,6 +132,9 @@ networks:
   gll_gate:
     external: true
     name: gll_gate
+  gll_lighthouse: # created by The Lighthouse; must exist before up
+    external: true
+    name: gll_lighthouse
 
 volumes:
   ht_db_data:

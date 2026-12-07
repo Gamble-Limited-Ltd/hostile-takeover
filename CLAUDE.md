@@ -131,6 +131,10 @@ http://localhost:8787/auth/gate/callback --post-logout http://localhost:5178/`),
 - `ht-deploy.sh` and `docker-compose.prod.yml` are used from this working tree by the daily rotation: keep them
   compatible with what is live, never half-edited.
 
+### The Lighthouse plug (on since 2026-12-06)
+
+`ht-api` runs the admin-panel plug on its own listener (3315, alias `ht-plug` on the external network `gll_lighthouse`, never published); `docker-compose.prod.yml` sets `LIGHTHOUSE_PLUG=on`. Kill switch: `LIGHTHOUSE_PLUG: "off"` and redeploy. Details and migration 011: `docs/lighthouse-plug.md`.
+
 ### Wayfinder (optional host integration, off by default)
 
 HT can take its public hostnames from a runtime file instead of env (helper `packages/shared/src/Wayfinder.ts`).
@@ -311,4 +315,4 @@ Code-review-graph: use its MCP tools before Grep/Read (global rule); the graph a
 
 <!-- /code-review-graph MCP tools -->
 
-Last verified: 2026-11-17
+Last verified: 2026-12-06

@@ -12,11 +12,11 @@ Admin-panel plug for HT, contract v1 (game id `ht`). Code: `packages/api/src/lig
 
 The public API and the game's nginx answer 404 for `/lighthouse/*` (`nginx.conf` has `location ^~ /lighthouse/ { return 404; }`; the API has no such route).
 
-## Compose change for 1.0 day (not applied yet)
+## Compose (on as of this release)
 
-Do not add the `gll_lighthouse` network earlier: it does not exist yet and rotation uses the working-tree compose file. On the day, in `docker-compose.prod.yml` for the `ht-api` service: add the network `gll_lighthouse` (external) to its `networks`, and add to its environment `LIGHTHOUSE_PLUG=on`, `LIGHTHOUSE_JWKS_URL=http://lighthouse:3910/.well-known/jwks.json`. No `ports:` entry. The Lighthouse then calls `http://ht-api:3315/lighthouse/v1/...`.
+`docker-compose.prod.yml` sets `LIGHTHOUSE_PLUG=on` and `LIGHTHOUSE_JWKS_URL=http://lighthouse:3910/.well-known/jwks.json` on `ht-api` and joins it to the external network `gll_lighthouse` with alias `ht-plug`, so The Lighthouse calls `http://ht-plug:3315/lighthouse/v1/...`. No `ports:` entry. The network must exist before `up` (rotation uses this working-tree file); The Lighthouse's own compose creates it.
 
-Migration `011_lighthouse_plug.sql` (additive, nullable columns `banned_at`, `chat_muted_at`, `chat_mute_reason`) runs with the usual migrate-on-boot; it is harmless with the plug off.
+Migration `011_lighthouse_plug.sql` (additive, nullable columns `banned_at`, `chat_muted_at`, `chat_mute_reason`, `ADD COLUMN IF NOT EXISTS`) is applied by `ht-deploy.sh`, which runs `packages/api/src/migrate.ts` in a one-off container before the new API starts (`HT_DB_MIGRATE_ON_BOOT` is `false` in prod). It is harmless with the plug off.
 
 ## Endpoints
 
