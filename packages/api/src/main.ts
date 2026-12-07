@@ -3,6 +3,12 @@ import { createPool } from "./db";
 import { readEnv } from "./env";
 import { PresenceTracker, startPresence } from "./gatePresence";
 import { loadSigningKeys } from "./keys";
+import {
+  createPlugApp,
+  pgPlugStore,
+  readPlugConfig,
+  remoteJwks,
+} from "./lighthousePlug";
 import { migrate } from "./migrate";
 import { pgStore } from "./store";
 
@@ -33,10 +39,26 @@ const server = createApp(pool, { env, keys, store, presence }).listen(
   },
 );
 
+// The Lighthouse plug: its own port, off unless LIGHTHOUSE_PLUG=on, never public.
+const plugCfg = readPlugConfig();
+const plugServer = plugCfg
+  ? createPlugApp({
+      env,
+      pool,
+      store,
+      plug: pgPlugStore(pool),
+      presence,
+      keys: remoteJwks(plugCfg.jwksUrl),
+    }).listen(plugCfg.port, "0.0.0.0", () =>
+      console.log(`lighthouse plug listening on :${plugCfg.port}`),
+    )
+  : null;
+
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
   process.on(sig, () => {
     stopPresence();
     server.close();
+    plugServer?.close();
     void pool.end().finally(() => process.exit(0));
   });
 }
