@@ -53,5 +53,5 @@ Docker starts at boot and all three containers are `restart: unless-stopped`, so
 
 ## Upstream sync
 
-Follow "Syncing with upstream OpenFront" in `CLAUDE.md` (merge, resolve with `FORK_CHANGES.md`, test, merge to
+Follow "Syncing with upstream OpenFront" in `docs/FEATURES.md` (merge, resolve with `FORK_CHANGES.md`, test, merge to
 `main`), then `./ht-deploy.sh`.
