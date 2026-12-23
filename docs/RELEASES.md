@@ -1,14 +1,17 @@
 # Releases: Hostile Takeover
+
 Newest first. One block per release. Player-facing text lives in `CHANGELOG.md`; this file is the ops record.
 What is live now: `.last-deploy-hash` + `git tag`. Older detailed records: `docs/releases/`, indexed at the bottom.
 
 ## Page cache per host (Patch)
+
 - **Live:** 2026-12-23 (time in the record), was `782f162`
 - **Changed:** nginx keeps the game page per host name. Before, one shared copy was served on every host, so a page opened on one name could point at another name's API.
 - **Result:** see `docs/releases/2026-12-23-page-cache-per-host.md`
 - **Rollback:** `gll ship ht --rollback 782f162`
 
 ## Lighthouse plug on, ban screen (Minor)
+
 - **Live:** 2026-12-06 10:08 PM Central, `782f162` (was `e7b321b`)
 - **Changed:** `ht-api` runs the admin-panel plug on its own listener (3315, alias `ht-plug` on the external network `gll_lighthouse`, never published); `docker-compose.prod.yml` sets `LIGHTHOUSE_PLUG=on`. Migration 011. See `docs/lighthouse-plug.md`.
 - **Result:** see `docs/releases/2026-12-06-lighthouse-plug.md`
@@ -17,6 +20,7 @@ What is live now: `.last-deploy-hash` + `git tag`. Older detailed records: `docs
 Earlier releases: no ops blocks were kept here before 2026-12-16; use the records below and `git tag`.
 
 ## Older records
+
 - `docs/releases/2026-10-26-hotfix-audit.md`: HT hotfix, audit fixes
 - `docs/releases/2026-10-27-hotfix-private-live-games.md`: HT hotfix, live games and takeover in private lobbies
 - `docs/releases/2026-10-28-admin-tools-and-chat.md`: HT Minor, admin tools and in-game chat

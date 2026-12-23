@@ -1,4 +1,5 @@
 # Features: Hostile Takeover
+
 One section per feature or subsystem: what a session needs to know before touching it. Moved from the old CLAUDE.md on 2026-12-16 (text unchanged).
 
 ## Legal v2 dark launch (2026-11-01)
@@ -218,7 +219,7 @@ The game server only serves `index.html` and the WebSocket. All other assets (JS
 | `packages/engine/src/game/GameImpl.ts` | Game state implementation                  |
 | `src/server/GameServer.ts`             | Main WebSocket server, game loop           |
 | `src/server/Master.ts`                 | Lobby and game registry                    |
-| `tests/util/Setup.ts`                  | Test helper: creates test games           |
+| `tests/util/Setup.ts`                  | Test helper: creates test games            |
 | `tests/LayerBoundaries.test.ts`        | Enforces the package import rules          |
 | `docs/Architecture.md`                 | Architecture overview                      |
 | `packages/zbin/README.md`              | Binary wire format for zod schemas         |
